@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зимний обряд — Книга ритуалов</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ice-d:    #0D1B2A;
+  --ice-m:    #1D3557;
+  --ice:      #2E6DA4;
+  --ice-l:    #4A9FD4;
+  --crystal:  #A8DADC;
+  --frost:    #E8F4FD;
+  --snow:     #F5FAFF;
+  --steel:    #6B8CAE;
+  --silver:   #CBD5E0;
+  --cold-pale:#EBF4FA;
+  --warm-glow:#D97706;
+  --warm-l:   #FEF3C7;
+  --cream:    #FAFAF7;
+  --warm-page:#F6F9FC;
+  --dark:     #1A1A1A;
+  --muted:    #4A5568;
+}
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: #060D14;
+  color: var(--dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.book { width: 210mm; display: flex; flex-direction: column; }
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  background: var(--cream);
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .book { width: 100%; }
+  .page { margin: 0; page-break-after: always; }
+  .page:last-child { page-break-after: avoid; }
+}
+
+/* ── PAGE 1: COVER ─────────────────────────── */
+.cover {
+  background: var(--ice-d);
+  min-height: 297mm;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+/* Ice crystal rings */
+.ring1 {
+  position: absolute;
+  width: 160mm; height: 160mm;
+  border-radius: 50%;
+  border: 1px solid rgba(168,218,220,.07);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -62%);
+}
+.ring2 {
+  position: absolute;
+  width: 110mm; height: 110mm;
+  border-radius: 50%;
+  border: 1px solid rgba(168,218,220,.11);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -62%);
+}
+.ring3 {
+  position: absolute;
+  width: 68mm; height: 68mm;
+  border-radius: 50%;
+  border: 1px solid rgba(168,218,220,.16);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -62%);
+}
+
+/* Snow ground */
+.snow-ground {
+  position: absolute;
+  bottom: 52mm;
+  left: 0; right: 0;
+  height: 14mm;
+  background: linear-gradient(to top, rgba(168,218,220,.12) 0%, transparent 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* Warm glow from fire */
+.fire-glow {
+  position: absolute;
+  width: 50mm; height: 50mm;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,119,6,.08) 0%, transparent 70%);
+  bottom: 30mm; left: 50%;
+  transform: translateX(-50%);
+}
+
+.cover-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 18mm 18mm 10mm;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cover-series {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  font-weight: 500;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--crystal);
+  margin-bottom: 8mm;
+}
+
+.cover-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 80pt;
+  font-weight: 700;
+  color: rgba(168,218,220,.07);
+  line-height: 1;
+  position: absolute;
+  top: 26mm; left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.cover-icon { font-size: 34pt; margin-bottom: 4mm; }
+
+.cover-divider-top {
+  width: 20mm; height: 1px;
+  background: linear-gradient(to right, transparent, var(--crystal), transparent);
+  margin: 0 auto 8mm;
+}
+
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36pt;
+  font-weight: 700;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 3mm;
+}
+
+.cover-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13pt;
+  color: var(--crystal);
+  margin-bottom: 8mm;
+}
+
+.cover-divider {
+  width: 30mm; height: 1px;
+  background: rgba(168,218,220,.25);
+  margin: 0 auto 8mm;
+}
+
+.cover-epigraph {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 11pt;
+  color: rgba(255,255,255,.42);
+  max-width: 120mm;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.cover-props {
+  display: flex;
+  justify-content: center;
+  gap: 10mm;
+  margin-top: 10mm;
+}
+.cover-prop { text-align: center; }
+.cover-prop-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 14pt; font-weight: 600;
+  color: white; display: block; margin-bottom: 1mm;
+}
+.cover-prop-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt;
+  color: rgba(255,255,255,.28);
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.cover-prop-sep { width: 1px; background: rgba(168,218,220,.18); align-self: stretch; }
+
+.cover-bottom {
+  padding: 8mm 18mm;
+  border-top: 1px solid rgba(168,218,220,.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative; z-index: 1;
+}
+.cover-hotel {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: rgba(255,255,255,.2);
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.cover-page-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt; color: rgba(255,255,255,.16);
+}
+
+/* ── SHARED INNER ELEMENTS ──────────────────── */
+.story-header {
+  padding: 14mm 18mm 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.story-chapter {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ice);
+}
+.story-page-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt; color: #BBBBBB;
+}
+.story-body { padding: 10mm 22mm; }
+
+.dropcap {
+  float: left;
+  font-family: 'Playfair Display', serif;
+  font-size: 64pt; font-weight: 700;
+  line-height: .78;
+  color: var(--ice-m);
+  padding-right: 4mm; padding-top: 1mm;
+}
+
+.story-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20pt; font-weight: 600;
+  color: var(--ice-d);
+  margin-bottom: 2mm; line-height: 1.2;
+}
+.story-section-italic {
+  font-style: italic; color: var(--ice);
+  font-size: 11pt; margin-bottom: 5mm;
+}
+p.story-p {
+  font-size: 10.5pt; line-height: 1.75;
+  color: var(--dark);
+  margin-bottom: 4mm;
+  text-align: justify; hyphens: auto;
+}
+.story-pull-quote {
+  margin: 6mm 0; padding: 5mm 8mm;
+  border-left: 3px solid var(--ice-l);
+  background: var(--frost);
+  border-radius: 0 3mm 3mm 0;
+}
+.story-pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 11.5pt;
+  color: var(--ice-m); line-height: 1.65;
+}
+.story-pull-quote cite {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt; color: var(--ice);
+  margin-top: 2mm; letter-spacing: .05em;
+}
+.ornament {
+  text-align: center; color: var(--crystal);
+  font-size: 14pt; margin: 5mm 0;
+  opacity: .45; letter-spacing: 4mm;
+}
+.story-footer {
+  padding: 5mm 18mm 6mm;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid #E0E8F0;
+}
+.footer-series {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt; color: #BBBBBB; letter-spacing: .08em;
+}
+
+/* ── PAGE 3: ОЩУЩЕНИЯ ─────────────────────── */
+.feel-page {
+  background: var(--cold-pale);
+  min-height: 297mm;
+  display: grid; grid-template-rows: auto 1fr auto;
+}
+.feel-page-header {
+  background: var(--ice-d);
+  padding: 8mm 18mm;
+  position: relative; overflow: hidden;
+}
+.feel-page-header::before {
+  content: '';
+  position: absolute;
+  width: 80mm; height: 80mm;
+  border-radius: 50%;
+  border: 1px solid rgba(168,218,220,.08);
+  right: -20mm; top: -20mm;
+}
+.feel-page-chapter {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt; letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.28);
+  margin-bottom: 1mm;
+}
+.feel-page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22pt; color: white; font-weight: 600; line-height: 1.2;
+}
+.feel-page-title em { color: var(--crystal); font-style: italic; }
+
+.feel-body { padding: 8mm 18mm; }
+
+.timeline { position: relative; padding-left: 14mm; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5.5mm; top: 3mm; bottom: 3mm;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--ice), rgba(46,109,164,.1));
+}
+.timeline-item { position: relative; margin-bottom: 5mm; }
+.timeline-dot {
+  position: absolute;
+  left: -14mm; top: 1mm;
+  width: 11mm; height: 11mm;
+  border-radius: 50%;
+  background: var(--ice-m);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt; font-weight: 600; color: white;
+}
+.timeline-time {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt; font-weight: 500;
+  color: var(--ice); letter-spacing: .05em;
+  text-transform: uppercase; margin-bottom: 1mm;
+}
+.timeline-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 13pt; font-weight: 600;
+  color: var(--ice-d); margin-bottom: 1.5mm;
+}
+.timeline-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt; line-height: 1.65; color: var(--muted);
+}
+
+/* Heat-cold toggle visual */
+.cycle-strip {
+  display: grid;
+  grid-template-columns: 1fr 8mm 1fr 8mm 1fr;
+  gap: 0;
+  align-items: center;
+  margin: 4mm 0;
+}
+.cycle-block {
+  border-radius: 3mm;
+  padding: 3.5mm;
+  text-align: center;
+}
+.cycle-block.hot {
+  background: var(--warm-l);
+}
+.cycle-block.cold {
+  background: var(--frost);
+}
+.cycle-block.rest {
+  background: var(--cold-pale);
+  border: 1px solid var(--silver);
+}
+.cycle-block-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 1mm;
+}
+.cycle-block.hot  .cycle-block-title { color: var(--warm-glow); }
+.cycle-block.cold .cycle-block-title { color: var(--ice); }
+.cycle-block.rest .cycle-block-title { color: var(--steel); }
+.cycle-block-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 11pt; font-weight: 700;
+  margin-bottom: 1mm;
+}
+.cycle-block.hot  .cycle-block-val { color: var(--warm-glow); }
+.cycle-block.cold .cycle-block-val { color: var(--ice); }
+.cycle-block.rest .cycle-block-val { color: var(--steel); }
+.cycle-block-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 7.5pt; line-height: 1.35;
+}
+.cycle-block.hot  .cycle-block-desc { color: #78350F; }
+.cycle-block.cold .cycle-block-desc { color: var(--ice-m); }
+.cycle-block.rest .cycle-block-desc { color: var(--muted); }
+.cycle-arrow { text-align: center; font-size: 14pt; color: var(--silver); }
+
+.feel-aside {
+  margin-top: 4mm; padding: 4.5mm 6mm;
+  background: white; border-radius: 4mm;
+  border: 1px solid var(--frost);
+}
+.feel-aside-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ice); margin-bottom: 3mm;
+}
+.feel-aside-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+.feel-aside-item { display: flex; gap: 2mm; align-items: flex-start; }
+.feel-aside-icon { font-size: 10pt; flex-shrink: 0; color: var(--ice); margin-top: 1px; }
+.feel-aside-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 9.5pt; line-height: 1.5; color: var(--dark);
+}
+
+/* ── PAGE 4: ПОЛЬЗА + ПРИГЛАШЕНИЕ ─────────── */
+.benefit-page {
+  background: var(--cream);
+  min-height: 297mm;
+  display: grid; grid-template-rows: auto 1fr auto;
+}
+.benefit-header { padding: 14mm 18mm 0; display: flex; justify-content: space-between; }
+.benefit-body { padding: 8mm 22mm; }
+
+.benefit-intro {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 13pt;
+  color: var(--ice-d); line-height: 1.65;
+  margin-bottom: 5mm; text-align: center; padding: 0 5mm;
+}
+
+/* Safety note */
+.safety-note {
+  background: var(--frost);
+  border: 1px solid var(--crystal);
+  border-left: 3px solid var(--ice);
+  border-radius: 0 3mm 3mm 0;
+  padding: 3.5mm 5mm;
+  margin-bottom: 4.5mm;
+  display: flex; gap: 3mm; align-items: flex-start;
+}
+.safety-note-icon { font-size: 12pt; flex-shrink: 0; margin-top: 1px; }
+.safety-note-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt; font-weight: 600; color: var(--ice-m); margin-bottom: 1mm;
+}
+.safety-note-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 9.5pt; color: var(--ice-d); line-height: 1.5;
+}
+
+.benefit-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3mm; margin-bottom: 4.5mm;
+}
+.benefit-card {
+  background: var(--snow);
+  border-radius: 3mm; padding: 5mm;
+  border-top: 3px solid var(--frost);
+}
+.benefit-card-icon { font-size: 15pt; margin-bottom: 2mm; }
+.benefit-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 10pt; font-weight: 600;
+  color: var(--ice-d); margin-bottom: 1.5mm;
+}
+.benefit-card-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 9.5pt; line-height: 1.55; color: var(--muted);
+}
+
+.benefit-poem {
+  background: var(--ice-d);
+  border-radius: 4mm; padding: 7mm 10mm;
+  margin-bottom: 4.5mm; text-align: center;
+  position: relative; overflow: hidden;
+}
+.benefit-poem::before {
+  content: '';
+  position: absolute;
+  width: 80mm; height: 80mm;
+  border-radius: 50%;
+  border: 1px solid rgba(168,218,220,.07);
+  right: -20mm; bottom: -20mm;
+}
+.benefit-poem p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 11pt;
+  color: rgba(255,255,255,.8); line-height: 1.8; position: relative;
+}
+.benefit-poem cite {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt; color: var(--crystal);
+  margin-top: 3mm; letter-spacing: .08em; position: relative;
+}
+
+.invitation {
+  background: linear-gradient(135deg, var(--ice-d) 0%, var(--ice-m) 100%);
+  border-radius: 5mm; padding: 7mm 10mm;
+  text-align: center; position: relative; overflow: hidden;
+}
+.invitation::before {
+  content: '';
+  position: absolute;
+  width: 70mm; height: 70mm;
+  border-radius: 50%;
+  border: 1px solid rgba(168,218,220,.1);
+  right: -20mm; top: -20mm;
+}
+.invitation-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17pt; font-weight: 700;
+  color: white; margin-bottom: 2mm; position: relative;
+}
+.invitation-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-style: italic; font-size: 11pt;
+  color: var(--crystal); margin-bottom: 4mm; position: relative;
+}
+.invitation-details {
+  display: flex; justify-content: center; gap: 8mm;
+  margin-bottom: 4mm; position: relative;
+}
+.inv-detail { text-align: center; }
+.inv-detail-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 13pt; font-weight: 600;
+  color: white; display: block;
+}
+.inv-detail-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt; color: rgba(255,255,255,.32);
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.inv-sep { width: 1px; background: rgba(168,218,220,.2); align-self: stretch; }
+.invitation-cta {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.5pt; color: rgba(255,255,255,.5); position: relative;
+}
+.invitation-cta strong { color: var(--crystal); }
+</style>
+</head>
+<body>
+<div class="book">
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 1: ОБЛОЖКА                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page">
+<div class="cover">
+  <!-- Stars via inline SVG -->
+  <svg class="stars" viewBox="0 0 595 842" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;">
+    <circle cx="45"  cy="32"  r="0.8" fill="white" opacity=".6"/>
+    <circle cx="120" cy="18"  r="0.5" fill="white" opacity=".5"/>
+    <circle cx="200" cy="45"  r="1"   fill="white" opacity=".7"/>
+    <circle cx="310" cy="22"  r="0.6" fill="white" opacity=".4"/>
+    <circle cx="420" cy="55"  r="0.9" fill="white" opacity=".65"/>
+    <circle cx="520" cy="28"  r="0.5" fill="white" opacity=".5"/>
+    <circle cx="560" cy="80"  r="0.7" fill="white" opacity=".55"/>
+    <circle cx="80"  cy="110" r="0.6" fill="white" opacity=".4"/>
+    <circle cx="160" cy="90"  r="1.1" fill="white" opacity=".7"/>
+    <circle cx="270" cy="75"  r="0.5" fill="white" opacity=".45"/>
+    <circle cx="380" cy="95"  r="0.8" fill="white" opacity=".6"/>
+    <circle cx="470" cy="70"  r="0.6" fill="white" opacity=".5"/>
+    <circle cx="30"  cy="170" r="0.7" fill="white" opacity=".45"/>
+    <circle cx="540" cy="150" r="0.9" fill="white" opacity=".6"/>
+    <circle cx="100" cy="200" r="0.5" fill="white" opacity=".4"/>
+    <circle cx="580" cy="200" r="0.6" fill="white" opacity=".5"/>
+    <circle cx="18"  cy="260" r="0.8" fill="white" opacity=".5"/>
+    <circle cx="570" cy="300" r="0.7" fill="white" opacity=".45"/>
+  </svg>
+  <div class="ring1"></div>
+  <div class="ring2"></div>
+  <div class="ring3"></div>
+  <div class="snow-ground"></div>
+  <div class="fire-glow"></div>
+
+  <div class="cover-main">
+    <div class="cover-num">04</div>
+    <div class="cover-series">Книга ритуалов · Ритуал четвёртый</div>
+    <div class="cover-icon">❄️</div>
+    <div class="cover-divider-top"></div>
+    <h1>Зимний<br>обряд</h1>
+    <div class="cover-subtitle">Жар и лёд. Древняя магия контраста.</div>
+    <div class="cover-divider"></div>
+    <p class="cover-epigraph">«Когда тело проходит через огонь и лёд,<br>что-то внутри перестаёт бояться.<br>Это называется — почувствовать себя живым.»</p>
+    <div class="cover-props">
+      <div class="cover-prop">
+        <span class="cover-prop-val">120</span>
+        <span class="cover-prop-lbl">минут</span>
+      </div>
+      <div class="cover-prop-sep"></div>
+      <div class="cover-prop">
+        <span class="cover-prop-val">3 цикла</span>
+        <span class="cover-prop-lbl">жар · холод</span>
+      </div>
+      <div class="cover-prop-sep"></div>
+      <div class="cover-prop">
+        <span class="cover-prop-val">IV</span>
+        <span class="cover-prop-lbl">уровень</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span class="cover-hotel">Ваш отель · Банный комплекс</span>
+    <span class="cover-page-num">1</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 2: ИСТОРИЯ                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" style="background:var(--cream)">
+  <div class="story-header">
+    <span class="story-chapter">История · Традиция · Смысл</span>
+    <span class="story-page-num">2</span>
+  </div>
+  <div class="story-body">
+    <div class="story-section-title">Огонь и лёд</div>
+    <div class="story-section-italic">Почему русский человек прыгал в прорубь после бани</div>
+
+    <p class="story-p"><span class="dropcap">Е</span>сть в русской бане момент, который иностранцы не понимают. Только что человек лежал на полке при девяноста градусах — и вдруг выбегает на мороз и прыгает в сугроб. Или в прорубь. Или просто обтирается снегом. И делает это с видом человека, которому только что подарили что-то очень важное.</p>
+
+    <p class="story-p">Этот обычай старше любых медицинских объяснений. Его практиковали новгородские купцы, которые парились в банях на берегах рек и прыгали прямо в воду. Его описывали иностранные послы при московском дворе — с изумлением и тайной завистью. Его помнят финны, шведы, японцы — у каждого народа Севера есть свой вариант контраста.</p>
+
+    <div class="story-pull-quote">
+      <p>«Они нагреваются до невыносимого жара,<br>затем бегут на мороз и бросаются в снег.<br>И выглядят при этом совершенно счастливыми.»</p>
+      <cite>— Адам Олеарий, немецкий путешественник, о русской бане, 1636 год</cite>
+    </div>
+
+    <p class="story-p">Современная физиология даёт этому точное объяснение. При резком охлаждении тела после жара сосуды стремительно сужаются — и так же стремительно расширяются при возвращении в тепло. Это как тренировка для сосудистой системы: интенсивная, быстрая, эффективная. Надпочечники выбрасывают адреналин. Мозг — эндорфины. Именно поэтому после прыжка в сугроб человек смеётся.</p>
+
+    <div class="ornament">· · ·</div>
+
+    <p class="story-p">Зимний обряд — это три цикла. Каждый следующий интенсивнее предыдущего. В первом теле нужно привыкнуть к контрасту. Во втором — оно уже знает, что будет, и перестаёт бояться. В третьем — само хочет. Это ощущение, когда тело просит холода после жара — одно из самых странных и самых приятных, которые умеет дарить баня.</p>
+
+    <p class="story-p">Зимний обряд — ритуал для тех, кто готов к интенсивности. Не потому что это опасно — нет, при правильном подходе это безопасно. А потому что контраст требует присутствия. Здесь нельзя думать о работе. Здесь можно только чувствовать.</p>
+  </div>
+  <div class="story-footer">
+    <span class="footer-series">Зимний обряд · Книга ритуалов</span>
+    <span class="story-page-num">2</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 3: ОЩУЩЕНИЯ                      -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page">
+<div class="feel-page">
+  <div class="feel-page-header">
+    <div class="feel-page-chapter">Сто двадцать минут</div>
+    <div class="feel-page-title">Что вы <em>почувствуете</em></div>
+  </div>
+  <div class="feel-body">
+
+    <!-- Cycle visual -->
+    <div style="margin-bottom:4mm;">
+      <div style="font-family:'Inter',sans-serif;font-size:7.5pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);margin-bottom:2.5mm;">Один цикл из трёх</div>
+      <div class="cycle-strip">
+        <div class="cycle-block hot">
+          <div class="cycle-block-title">Парная</div>
+          <div class="cycle-block-val">85–95°C</div>
+          <div class="cycle-block-desc">15–20 мин. Веник. Максимальный жар.</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-block cold">
+          <div class="cycle-block-title">Холод</div>
+          <div class="cycle-block-val">0–8°C</div>
+          <div class="cycle-block-desc">30–60 сек. Сугроб, купель или обливание.</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-block rest">
+          <div class="cycle-block-title">Отдых</div>
+          <div class="cycle-block-val">22°C</div>
+          <div class="cycle-block-desc">10–15 мин. Чай. Дыхание. Тишина.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-time">Цикл 1 · 0–35 минут · Знакомство</div>
+        <div class="timeline-title">Тело учится</div>
+        <div class="timeline-desc">Первый заход мягче — 75–80°C, без веника. Тело входит в режим. Первое охлаждение тоже щадящее: тёплый душ или лёгкое обливание. Не нужно сразу прыгать в снег. Задача первого цикла — объяснить телу, что происходит. Оно поймёт.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-time">Цикл 2 · 35–75 минут · Основной</div>
+        <div class="timeline-title">Веник, жар и первый настоящий холод</div>
+        <div class="timeline-desc">Второй заход — это уже серьёзно. Температура 85–90°C, работа с берёзовым или дубовым веником. Банщик поддаёт пар с можжевеловым маслом. После выхода — купель или сугроб. Первый раз, когда холодная вода касается разогретого тела — это секунда шока и потом волна тепла изнутри. Сосуды работают. Эндорфины идут.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-time">Цикл 3 · 75–105 минут · Финальный</div>
+        <div class="timeline-title">Тело само просит</div>
+        <div class="timeline-desc">Третий цикл — самый горячий. 90–95°C, максимальный пар. После выхода — ледяная купель или прыжок в сугроб. К этому моменту тело уже знает, что будет, и перестаёт сопротивляться. Многие гости говорят, что в третьем цикле впервые в жизни хотели холода — сами, без усилий воли.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-time">105–120 минут · Долгий отдых</div>
+        <div class="timeline-title">Родился заново</div>
+        <div class="timeline-desc">Горячий сбитень с мёдом и пряностями. Тёплая фланелевая простыня. Полная тишина. Тело тяжёлое, расслабленное — как после нескольких часов плавания. Мысли нет. Есть только покой — и ощущение, что что-то важное произошло.</div>
+      </div>
+
+    </div>
+
+    <div class="feel-aside">
+      <div class="feel-aside-title">После ритуала вы заметите</div>
+      <div class="feel-aside-grid">
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">Ощущение «родился заново» — это не преувеличение</span></div>
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">Кожа красная и тёплая ещё несколько часов</span></div>
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">Сильное желание спать — и очень глубокий сон</span></div>
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">На следующий день — лёгкость, которую не ожидали</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="story-footer">
+    <span class="footer-series">Зимний обряд · Книга ритуалов</span>
+    <span class="story-page-num">3</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 4: ПОЛЬЗА + ПРИГЛАШЕНИЕ          -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page">
+<div class="benefit-page">
+  <div class="benefit-header">
+    <span class="story-chapter">Физиология · Польза · Приглашение</span>
+    <span class="story-page-num">4</span>
+  </div>
+  <div class="benefit-body">
+
+    <p class="benefit-intro">
+      «Контраст температур — это тренировка сосудов,<br>
+      выброс эндорфинов и перезапуск нервной системы.<br>
+      Всё одновременно. За 120 минут.»
+    </p>
+
+    <div class="safety-note">
+      <span class="safety-note-icon">🛡</span>
+      <div>
+        <div class="safety-note-title">Важно перед ритуалом</div>
+        <div class="safety-note-text">Зимний обряд противопоказан при заболеваниях сердца, гипертонии II–III степени и беременности. Банщик обязательно уточнит состояние здоровья перед началом. При первом опыте — начинаем с мягкого охлаждения и наращиваем интенсивность постепенно.</div>
+      </div>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-card-icon">🫀</div>
+        <div class="benefit-card-title">Тренировка сосудов</div>
+        <div class="benefit-card-text">Циклы расширения и сужения укрепляют сосудистую стенку. Регулярный контраст — лучшая профилактика варикоза и гипертонии.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">⚡</div>
+        <div class="benefit-card-title">Эндорфины</div>
+        <div class="benefit-card-text">Холодовой стресс запускает выброс эндорфинов и серотонина. Именно поэтому после прыжка в сугроб хочется смеяться.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">🛡</div>
+        <div class="benefit-card-title">Иммунитет</div>
+        <div class="benefit-card-text">Контрастные процедуры повышают количество белых кровяных телец. Организм переходит в режим активной защиты.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">🔋</div>
+        <div class="benefit-card-title">Энергия</div>
+        <div class="benefit-card-text">Адреналиновый выброс после холода даёт прилив энергии. Усталость, накопленная за неделю, исчезает за один вечер.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">😴</div>
+        <div class="benefit-card-title">Глубокий сон</div>
+        <div class="benefit-card-text">После интенсивного контраста нервная система переходит в режим восстановления. Качество сна после ритуала — исключительное.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">🧠</div>
+        <div class="benefit-card-title">Перезагрузка</div>
+        <div class="benefit-card-text">Контраст требует присутствия здесь и сейчас. Тревожные мысли физически невозможны, когда тело занято контрастом.</div>
+      </div>
+    </div>
+
+    <div class="benefit-poem">
+      <p>
+        Жар, и потом — лёд.<br>
+        Тело не успевает решить,<br>
+        бояться или нет.<br>
+        И пока оно думает —<br>
+        ты уже там, где страха нет.
+      </p>
+      <cite>— из банного дневника гостя, январь 2024</cite>
+    </div>
+
+    <div class="invitation">
+      <div class="invitation-title">Записаться на ритуал</div>
+      <div class="invitation-subtitle">Зимний обряд ждёт вас</div>
+      <div class="invitation-details">
+        <div class="inv-detail">
+          <span class="inv-detail-val">120 мин</span>
+          <span class="inv-detail-lbl">продолжительность</span>
+        </div>
+        <div class="inv-sep"></div>
+        <div class="inv-detail">
+          <span class="inv-detail-val">Ноябрь–март</span>
+          <span class="inv-detail-lbl">лучший сезон</span>
+        </div>
+        <div class="inv-sep"></div>
+        <div class="inv-detail">
+          <span class="inv-detail-val">Опыт в бане</span>
+          <span class="inv-detail-lbl">желателен</span>
+        </div>
+      </div>
+      <div class="invitation-cta">
+        Спросите на ресепшн или у банщика.<br>
+        <strong>Мы подберём время прямо сейчас.</strong>
+      </div>
+    </div>
+
+  </div>
+  <div class="story-footer">
+    <span class="footer-series">Зимний обряд · Книга ритуалов</span>
+    <span class="story-page-num">4</span>
+  </div>
+</div>
+</div>
+
+</div><!-- /book -->
+</body>
+</html>
